@@ -68,9 +68,33 @@ int main() {
             }
             cout << "\n";
         } else {
-            int c1 = (cHalf % 2 == 0) ? cHalf : cHalf - 1;
-            int o1 = (oHalf % 2 == 0) ? oHalf : oHalf - 1;
-            int w1 = (wHalf % 2 == 0) ? wHalf : wHalf - 1;
+            int c1, o1, w1;
+            
+            bool needSpecialSplit = (cCount == 2 && oCount == 2 && wCount == 2);
+            
+            if (needSpecialSplit) {
+                c1 = 2;
+                o1 = 2;
+                w1 = 0;
+            } else {
+                if (cHalf % 2 == 0) {
+                    c1 = cHalf;
+                } else {
+                    c1 = (cHalf > 1) ? cHalf - 1 : cHalf + 1;
+                }
+                
+                if (oHalf % 2 == 0) {
+                    o1 = oHalf;
+                } else {
+                    o1 = (oHalf > 1) ? oHalf - 1 : oHalf + 1;
+                }
+                
+                if (wHalf % 2 == 0) {
+                    w1 = wHalf;
+                } else {
+                    w1 = (wHalf > 1) ? wHalf - 1 : wHalf + 1;
+                }
+            }
             
             cSeen = 0; oSeen = 0; wSeen = 0;
             for (int i = 0; i < len; i++) {
